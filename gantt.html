@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGantt | Full Timeline View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/glass.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .gantt-timeline-pane {
+            height: 100vh;
+        }
+
+        .header {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            padding: 0.5rem 1rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <a href="index.html" class="btn btn-secondary" style="text-decoration: none"> Dashboard</a>
+    </header>
+
+    <div id="gantt-container" class="gantt-timeline-pane"></div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/gantt.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tasks = GanttStorage.getTasks();
+            const chart = new GanttChart('gantt-container', tasks, (id, updates) => {
+                const updatedTasks = GanttStorage.updateTask(id, updates, tasks);
+                chart.updateTasks(updatedTasks);
+            });
+        });
+    </script>
+</body>
+
+</html>
